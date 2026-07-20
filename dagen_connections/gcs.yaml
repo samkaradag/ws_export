@@ -1,0 +1,14 @@
+name: gcs
+type: Google Cloud Storage
+schema: null
+project_id: prd-dagen
+meta:
+  bucket: iceberg-samet
+  format: Auto-detect
+  auth_method: service_account
+  path_prefix: ''
+password_configured: false
+personal_access_token_configured: false
+service_account_configured: true
+_dagen_config_type: db_connection
+_exported_at: '2026-07-20T06:27:20Z'

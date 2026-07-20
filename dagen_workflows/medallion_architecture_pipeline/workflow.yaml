@@ -1,0 +1,20 @@
+name: medallion_architecture_pipeline
+description: SSIS MedallionArchitecturePipeline converted to Spark medallion architecture
+  with Bronze (raw ingestion), Silver (validated transformation), and Gold (business
+  metrics aggregation) layers. Orchestrates three-tier data pipeline with proper sequencing,
+  error handling, and monitoring.
+version: 1.0.0
+status: paused
+tags:
+- medallion
+- ssis-migration
+- spark
+- redshift
+- transactional
+- production
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-07-20T06:27:21Z'

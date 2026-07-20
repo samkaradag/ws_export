@@ -1,0 +1,22 @@
+pipeline_id: dbt_test_midas_1771132375
+name: test_midas
+description: dbt pipeline for test_midas repository
+pipeline_type: dbt
+repository_url: https://github.com/samkaradag/test_midas.git
+repository_name: test_midas
+project_sub_path: dbt_projects
+directory_path: /app/app/../knowledge_base/workspace_3/dbt/test_midas
+git_branch: main
+status: active
+metadata:
+  created_from: repository_connection
+  auto_sync: true
+  created_at: '2026-02-15T05:12:55.492308'
+  project_sub_path: dbt_projects
+config:
+  created_from: repository_connection
+  auto_sync: true
+  created_at: '2026-02-15T05:12:55.492308'
+  project_sub_path: dbt_projects
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

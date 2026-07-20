@@ -1,0 +1,137 @@
+- node_id: notification_webhook_0c791477
+  node_type: notification
+  label: Success Notification
+  description: Notifies on successful completion of entire medallion pipeline with
+    execution summary and metrics
+  position:
+    x: 2360.0
+    y: 132.0
+  config:
+    channel_type: webhook
+    include_previous_output: true
+    message: "\u2705 **Medallion Architecture Pipeline - SUCCESS**\\n\\nWorkflow:\
+      \ {{workflow_name}}\\nStatus: {{status}}\\nTimestamp: {{timestamp}}\\n\\n**Metrics:**\\\
+      n- Bronze Layer: Raw data ingested with metadata tracking\\n- Silver Layer:\
+      \ Data validated and cleansed\\n- Gold Layer: Customer metrics aggregated and\
+      \ merged\\n\\nAll three layers completed successfully!"
+    recipients: ''
+    subject: ''
+    webhook_headers: {}
+    webhook_method: POST
+    webhook_url: https://logs.example.com/medallion-success
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 5
+  retry_count: 0
+- node_id: spark_0e337522
+  node_type: pipeline
+  label: Bronze Layer - Raw Ingestion
+  description: 'SSIS Source_ExternalERP replacement: Extracts raw sales data from
+    SalesLog and loads to bronze.stg_SalesLog with metadata tracking (_inserted_at,
+    data_quality_flag=''PENDING'', load_id). Implements APPEND mode for immutable
+    raw data log.'
+  position:
+    x: 679.0
+    y: 120.0
+  config:
+    is_notebook: false
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    script_name: medallion_bronze_layer.py
+    script_path: medallion_bronze_layer.py
+    spark_config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: medallion_bronze_layer
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_29f4c62c
+  node_type: pipeline
+  label: Silver Layer - Data Validation & Transformation
+  description: 'SSIS Data Flow - Transform to Silver replacement: Reads bronze.stg_SalesLog,
+    applies comprehensive business validation (Amount > 0, CustomerID NOT NULL, TransactionID
+    unique, OrderDate valid), generates validation flag columns, and writes PASS records
+    to silver.fact_SalesCleaned with OVERWRITE mode. Tracks quality metrics and failed
+    records.'
+  position:
+    x: 1240.0
+    y: 120.0
+  config:
+    is_notebook: false
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    script_name: medallion_silver_layer.py
+    script_path: medallion_silver_layer.py
+    spark_config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: medallion_silver_layer
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_ca42d3f0
+  node_type: pipeline
+  label: Gold Layer - Customer Metrics Aggregation
+  description: 'SSIS SQL - Compute Gold Aggregates replacement: Reads silver.fact_SalesCleaned
+    (PASS records only), aggregates customer metrics (TotalSpend, TotalOrders, Amount
+    statistics, customer lifecycle metrics), flags high-spend customers (>$100K),
+    and MERGEs to gold.dm_CustomerMetrics with UPDATE/INSERT logic for idempotent
+    operations.'
+  position:
+    x: 1800.0
+    y: 120.0
+  config:
+    is_notebook: false
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    script_name: medallion_gold_layer.py
+    script_path: medallion_gold_layer.py
+    spark_config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: medallion_gold_layer
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_e484f171
+  node_type: trigger
+  label: Manual Trigger
+  description: Manual trigger for medallion pipeline execution. Can be scheduled daily
+    at 2:00 AM UTC for production runs.
+  position:
+    x: 120.0
+    y: 144.0
+  config:
+    expression: null
+    type: manual
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

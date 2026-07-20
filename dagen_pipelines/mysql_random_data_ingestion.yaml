@@ -1,0 +1,14 @@
+pipeline_id: spark_mysql_random_data_ingestion_1776997436
+name: mysql_random_data_ingestion
+description: Production-ready MySQL random data generation and insertion workflow
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/mysql_random_data_ingestion
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

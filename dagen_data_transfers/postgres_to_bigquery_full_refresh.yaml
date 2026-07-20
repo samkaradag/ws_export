@@ -1,0 +1,444 @@
+id: c6794746-6c64-4db8-9b5e-256a403510df
+name: postgres_to_bigquery_full_refresh
+source_connection_id: 4
+destination_connection_id: 8
+source_connection_name: postgres
+destination_connection_name: BigQuery
+source_type: postgres
+destination_type: bigquery
+source_name: postgres
+destination_name: BigQuery
+config:
+  id: c6794746-6c64-4db8-9b5e-256a403510df
+  name: postgres_to_bigquery_full_refresh
+  source_connection_id: 4
+  destination_connection_id: 8
+  sync_mode: full_refresh
+  workspace_id: 3
+  runtime_id: null
+  source_type: postgres
+  destination_type: bigquery
+  source:
+    type: postgres
+    name: postgres
+  destination:
+    type: bigquery
+    project_id: prd-dagen
+    dataset_id: payments_v1
+    name: BigQuery
+    database: null
+    schema: null
+    warehouse: null
+    bucket: null
+    container: null
+    path_prefix: null
+  workspace: /tmp/workspace_3/airbyte/c6794746-6c64-4db8-9b5e-256a403510df
+  workspace_dir: /tmp/workspace_3
+  airbyte_dir: /tmp/workspace_3/airbyte
+  pipeline_dir: /tmp/workspace_3/airbyte/c6794746-6c64-4db8-9b5e-256a403510df
+  config_files:
+    source_config: /tmp/workspace_3/airbyte/c6794746-6c64-4db8-9b5e-256a403510df/source_config.json
+    destination_config: /tmp/workspace_3/airbyte/c6794746-6c64-4db8-9b5e-256a403510df/destination_config.json
+    configured_catalog: /tmp/workspace_3/airbyte/c6794746-6c64-4db8-9b5e-256a403510df/configured_catalog.json
+  source_overrides:
+    database_context:
+      schemas:
+      - payments_v1
+  destination_overrides:
+    database_context:
+      datasets:
+      - payments_v1
+  catalog_config:
+    streams:
+    - stream:
+        name: customers
+        json_schema:
+          type: object
+          properties:
+            customer_type:
+              type: string
+            kyc_status:
+              type: string
+            address:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            risk_profile:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            phone_number:
+              type: string
+            customer_id:
+              type: string
+            email:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - customer_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - customer_id
+      cursor_field: []
+      destination_object_name: customers
+      include_files: false
+    - stream:
+        name: disputes
+        json_schema:
+          type: object
+          properties:
+            transaction_id:
+              type: string
+            reason:
+              type: string
+            amount:
+              type: number
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            dispute_id:
+              type: string
+            status:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - dispute_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - dispute_id
+      cursor_field: []
+      destination_object_name: disputes
+      include_files: false
+    - stream:
+        name: fees
+        json_schema:
+          type: object
+          properties:
+            transaction_id:
+              type: string
+            amount:
+              type: number
+            fee_id:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            fee_type:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - fee_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - fee_id
+      cursor_field: []
+      destination_object_name: fees
+      include_files: false
+    - stream:
+        name: mandates
+        json_schema:
+          type: object
+          properties:
+            reference:
+              type: string
+            payment_method_id:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            mandate_id:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            customer_id:
+              type: string
+            status:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - mandate_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - mandate_id
+      cursor_field: []
+      destination_object_name: mandates
+      include_files: false
+    - stream:
+        name: payment_methods
+        json_schema:
+          type: object
+          properties:
+            payment_method_id:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            method_type:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            details:
+              type: string
+            customer_id:
+              type: string
+            is_default:
+              type: boolean
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - payment_method_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - payment_method_id
+      cursor_field: []
+      destination_object_name: payment_methods
+      include_files: false
+    - stream:
+        name: payouts
+        json_schema:
+          type: object
+          properties:
+            payout_id:
+              type: string
+            amount:
+              type: number
+            executed_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            recipient_customer_id:
+              type: string
+            scheduled_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            status:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - payout_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - payout_id
+      cursor_field: []
+      destination_object_name: payouts
+      include_files: false
+    - stream:
+        name: refunds
+        json_schema:
+          type: object
+          properties:
+            reason:
+              type: string
+            amount:
+              type: number
+            original_transaction_id:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            refund_id:
+              type: string
+            status:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - refund_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - refund_id
+      cursor_field: []
+      destination_object_name: refunds
+      include_files: false
+    - stream:
+        name: transaction_legs
+        json_schema:
+          type: object
+          properties:
+            transaction_id:
+              type: string
+            amount:
+              type: number
+            leg_id:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            account:
+              type: string
+            direction:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - leg_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - leg_id
+      cursor_field: []
+      destination_object_name: transaction_legs
+      include_files: false
+    - stream:
+        name: transactions
+        json_schema:
+          type: object
+          properties:
+            transaction_id:
+              type: string
+            reference:
+              type: string
+            amount:
+              type: number
+            payment_method_id:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            debtor_customer_id:
+              type: string
+            creditor_customer_id:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+              airbyte_type: timestamp_with_timezone
+            currency:
+              type: string
+            status:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - transaction_id
+        namespace: payments_v1
+        is_resumable: true
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - transaction_id
+      cursor_field: []
+      destination_object_name: transactions
+      include_files: false
+  created_at: '2026-05-05T19:11:17.918344'
+  version: '2.0'
+  enterprise_features:
+    monitoring: true
+    retry_logic: true
+    stream_processing: true
+    enterprise_auth: true
+    workspace_isolation: true
+    distributed_execution: false
+_dagen_config_type: airbyte_data_transfer
+_exported_at: '2026-07-20T06:27:21Z'

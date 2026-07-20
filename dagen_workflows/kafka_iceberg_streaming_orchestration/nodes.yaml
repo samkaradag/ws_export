@@ -1,0 +1,159 @@
+- node_id: agent_72a06c81
+  node_type: agent
+  label: 'Recovery: Restart Streaming Job'
+  description: Automatic recovery - restarts the streaming job when health check fails
+  position:
+    x: 2920.0
+    y: 228.0
+  config: {}
+  agent_id: dbt_agent
+  agent_instructions: "Restart the Kafka \u2192 Iceberg streaming pipeline. Steps:\
+    \ 1) Check if the job is still running on Dataproc, 2) If running, gracefully\
+    \ stop it, 3) Wait 10 seconds, 4) Re-submit the job with the same configuration\
+    \ (pipeline: kafka_to_iceberg_streaming, runtime: dataproc, region: us-central1),\
+    \ 5) Verify the job starts successfully and is in RUNNING state"
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 15
+  retry_count: 0
+- node_id: agent_dc60ef99
+  node_type: agent
+  label: 'Health Check: Verify Iceberg Data'
+  description: Health check that verifies Iceberg table has recent data
+  position:
+    x: 1240.0
+    y: 228.0
+  config: {}
+  agent_id: data_insights_agent
+  agent_instructions: 'Query the Iceberg table at gs://iceberg-samet/iceberg_warehouse/transactions
+    to verify data is being written. Check: 1) Table exists, 2) Row count is greater
+    than 0, 3) Most recent timestamp is within last 5 minutes. Return the row count
+    and latest timestamp. If any check fails, raise an alert.'
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 15
+  retry_count: 0
+- node_id: condition_518da90d
+  node_type: condition
+  label: Data Flowing?
+  description: Checks if health check passed and data is flowing
+  position:
+    x: 1800.0
+    y: 240.0
+  config:
+    branches:
+      'false': null
+      'true': null
+    expression: status == 'success' and row_count > 0
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: notification_webhook_490f01b6
+  node_type: notification
+  label: 'Alert: Data NOT Flowing - Trigger Recovery'
+  description: Alert when health check fails - no data flowing to Iceberg
+  position:
+    x: 2360.0
+    y: 120.0
+  config:
+    channel_type: webhook
+    include_previous_output: true
+    message: "\U0001F6A8 CRITICAL: Kafka \u2192 Iceberg Pipeline Health Check FAILED\\\
+      n\\nPipeline: kafka_iceberg_streaming_orchestration\\nStatus: {{status}}\\nError:\
+      \ No data written in last 5 minutes\\n\\nTriggering automatic recovery...\\\
+      nAction: Restarting streaming job\\nTime: {{timestamp}}"
+    recipients: ''
+    subject: ''
+    webhook_headers: {}
+    webhook_method: POST
+    webhook_url: https://monitoring.prd-dagen.cloud/api/v1/alerts/critical
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 5
+  retry_count: 0
+- node_id: notification_webhook_56f65585
+  node_type: notification
+  label: 'Alert: Data Flowing Successfully'
+  description: Alert on successful health check - data flowing to Iceberg
+  position:
+    x: 2360.0
+    y: 336.0
+  config:
+    channel_type: webhook
+    include_previous_output: true
+    message: "\u2705 Kafka \u2192 Iceberg Pipeline Health Check PASSED\\n\\nPipeline:\
+      \ kafka_iceberg_streaming_orchestration\\nStatus: {{status}}\\nRow Count: {{previous_output}}\\\
+      nTimestamp: {{timestamp}}\\n\\nData is flowing successfully to gs://iceberg-samet/iceberg_warehouse/transactions"
+    recipients: ''
+    subject: ''
+    webhook_headers: {}
+    webhook_method: POST
+    webhook_url: https://monitoring.prd-dagen.cloud/api/v1/alerts
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 5
+  retry_count: 0
+- node_id: spark_a25f0f1d
+  node_type: pipeline
+  label: "Run Kafka \u2192 Iceberg Streaming Job"
+  description: "Runs the Kafka \u2192 Iceberg streaming pipeline with Dataproc Serverless"
+  position:
+    x: 680.0
+    y: 216.0
+  config:
+    is_notebook: false
+    runtime: dataproc
+    runtime_config:
+      project_id: prd-dagen
+      region: us-central1
+    script_name: kafka_iceberg_pipeline.py
+    script_path: src/kafka_iceberg_pipeline.py
+    spark_config:
+      spark.driver.memory: 4g
+      spark.executor.cores: '4'
+      spark.executor.memory: 8g
+      spark.sql.shuffle.partitions: '200'
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: kafka_to_iceberg_streaming
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_f0028f4c
+  node_type: trigger
+  label: Start Kafka Streaming Pipeline
+  description: "Manual trigger to start the Kafka \u2192 Iceberg streaming pipeline\
+    \ deployment"
+  position:
+    x: 120.0
+    y: 240.0
+  config:
+    expression: null
+    type: manual
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

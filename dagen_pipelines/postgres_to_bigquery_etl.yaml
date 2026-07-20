@@ -1,0 +1,15 @@
+pipeline_id: spark_postgres_to_bigquery_etl_1781076079
+name: postgres_to_bigquery_etl
+description: 'ETL pipeline: reads all tables from PostgreSQL payments database and
+  writes to BigQuery with error handling and logging'
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/postgres_to_bigquery_etl
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

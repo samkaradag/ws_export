@@ -1,0 +1,14 @@
+pipeline_id: dbt_salesforce_revops_agents_1780945618
+name: salesforce_revops_agents
+description: 'dbt project: salesforce_revops_agents'
+pipeline_type: dbt
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: salesforce_revops_agents
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

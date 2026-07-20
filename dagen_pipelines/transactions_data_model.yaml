@@ -1,0 +1,14 @@
+pipeline_id: data_model_transactions_data_model_1773810504
+name: transactions_data_model
+description: 'data_model pipeline: transactions_data_model'
+pipeline_type: data_model
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/data_model/transactions_data_model
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

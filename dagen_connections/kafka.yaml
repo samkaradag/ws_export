@@ -1,0 +1,22 @@
+name: kafka
+type: Kafka
+host: bootstrap.kafka.us-central1.managedkafka.prd-dagen.cloud.goog:9092
+schema: null
+meta:
+  topic: dagen-
+  group_id: ''
+  aws_region: ''
+  ssl_cafile: ''
+  ssl_certfile: ''
+  sasl_username: ''
+  sasl_mechanism: OAUTHBEARER
+  aws_access_key_id: ''
+  bootstrap_servers: bootstrap.kafka.us-central1.managedkafka.prd-dagen.cloud.goog:9092
+  security_protocol: SASL_SSL
+  sasl_service_account_json: '***REDACTED***'
+  sasl_kerberos_service_name: ''
+password_configured: false
+personal_access_token_configured: false
+service_account_configured: false
+_dagen_config_type: db_connection
+_exported_at: '2026-07-20T06:27:20Z'

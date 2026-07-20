@@ -1,0 +1,417 @@
+id: 2a5fe61f-b038-4b78-b410-7399bac0d14f
+name: matrix_oracle_redshift_full_refresh_20260530_034943
+source_connection_id: 116
+destination_connection_id: 126
+source_connection_name: Oracle
+destination_connection_name: redshift-serverless
+source_type: oracle
+destination_type: redshift
+source_name: Oracle
+destination_name: redshift-serverless
+config:
+  id: 2a5fe61f-b038-4b78-b410-7399bac0d14f
+  name: matrix_oracle_redshift_full_refresh_20260530_034943
+  source_connection_id: 116
+  destination_connection_id: 126
+  sync_mode: full_refresh
+  workspace_id: 3
+  runtime_id: null
+  source_type: oracle
+  destination_type: redshift
+  source:
+    type: oracle
+    name: Oracle
+  destination:
+    type: redshift
+    project_id: null
+    dataset_id: null
+    name: redshift-serverless
+    database: dev
+    schema: m_oracle_redshift_full_refresh_20260530_
+    warehouse: null
+    bucket: null
+    container: null
+    path_prefix: null
+  workspace: /tmp/workspace_3/airbyte/2a5fe61f-b038-4b78-b410-7399bac0d14f
+  workspace_dir: /tmp/workspace_3
+  airbyte_dir: /tmp/workspace_3/airbyte
+  pipeline_dir: /tmp/workspace_3/airbyte/2a5fe61f-b038-4b78-b410-7399bac0d14f
+  config_files:
+    source_config: /tmp/workspace_3/airbyte/2a5fe61f-b038-4b78-b410-7399bac0d14f/source_config.json
+    destination_config: /tmp/workspace_3/airbyte/2a5fe61f-b038-4b78-b410-7399bac0d14f/destination_config.json
+    configured_catalog: /tmp/workspace_3/airbyte/2a5fe61f-b038-4b78-b410-7399bac0d14f/configured_catalog.json
+  source_overrides:
+    skip_connector_discover: true
+  destination_overrides:
+    schema: m_oracle_redshift_full_refresh_20260530_
+    database_context:
+      schemas:
+      - m_oracle_redshift_full_refresh_20260530_
+  catalog_config:
+    streams:
+    - stream:
+        name: AIRBYTE_RAW_CUSTOMERS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            CUSTOMER_ID:
+              type: string
+            NAME:
+              type: string
+            EMAIL:
+              type: string
+            PHONE:
+              type: string
+            COUNTRY:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_CUSTOMERS
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_DISPUTES
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            DISPUTE_ID:
+              type: string
+            TRANSACTION_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            REASON:
+              type: string
+            AMOUNT:
+              type: string
+            STATUS:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_DISPUTES
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_FEES
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            FEE_ID:
+              type: string
+            TRANSACTION_ID:
+              type: string
+            FEE_TYPE:
+              type: string
+            AMOUNT:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_FEES
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_MANDATES
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            MANDATE_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            MANDATE_TYPE:
+              type: string
+            STATUS:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_MANDATES
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_PAYMENT_METHODS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            PAYMENT_METHOD_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            METHOD_TYPE:
+              type: string
+            LAST_FOUR:
+              type: string
+            EXPIRY_DATE:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_PAYMENT_METHODS
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_PAYOUTS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            PAYOUT_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            AMOUNT:
+              type: string
+            STATUS:
+              type: string
+            PAYOUT_DATE:
+              type: string
+              format: date-time
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_PAYOUTS
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_REFUNDS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            REFUND_ID:
+              type: string
+            TRANSACTION_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            AMOUNT:
+              type: string
+            REASON:
+              type: string
+            STATUS:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_REFUNDS
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_TRANSACTIONS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            TRANSACTION_ID:
+              type: string
+            CUSTOMER_ID:
+              type: string
+            AMOUNT:
+              type: string
+            CURRENCY:
+              type: string
+            TRANSACTION_DATE:
+              type: string
+              format: date-time
+            STATUS:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_TRANSACTIONS
+      include_files: false
+    - stream:
+        name: AIRBYTE_RAW_TRANSACTION_LEGS
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            LEG_ID:
+              type: string
+            TRANSACTION_ID:
+              type: string
+            LEG_TYPE:
+              type: string
+            AMOUNT:
+              type: string
+            STATUS:
+              type: string
+            CREATED_AT:
+              type: string
+              format: date-time
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: AIRBYTE_RAW_TRANSACTION_LEGS
+      include_files: false
+    - stream:
+        name: CDC_TEST
+        namespace: AIRBYTE
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        json_schema:
+          type: object
+          properties:
+            ID:
+              type: string
+            PAYLOAD:
+              type: string
+            UPDATED_AT:
+              type: string
+              format: date-time
+      sync_mode: full_refresh
+      destination_sync_mode: overwrite
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key: []
+      cursor_field: []
+      destination_object_name: CDC_TEST
+      include_files: false
+  created_at: '2026-05-30T03:49:43.850133'
+  version: '2.0'
+  enterprise_features:
+    monitoring: true
+    retry_logic: true
+    stream_processing: true
+    enterprise_auth: true
+    workspace_isolation: true
+    distributed_execution: false
+_dagen_config_type: airbyte_data_transfer
+_exported_at: '2026-07-20T06:27:21Z'

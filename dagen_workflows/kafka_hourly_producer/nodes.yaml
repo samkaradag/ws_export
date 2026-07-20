@@ -1,0 +1,95 @@
+- node_id: notification_webhook_ba7f0247
+  node_type: notification
+  label: Notify on Failure
+  description: Sends notification when the workflow fails to produce records
+  position:
+    x: 1240.0
+    y: 120.0
+  config:
+    channel_type: webhook
+    include_previous_output: true
+    message: "\u274C Kafka Producer Workflow failed! Error occurred at {{timestamp}}.\
+      \ Details: {{previous_output}}"
+    recipients: ''
+    subject: ''
+    webhook_headers: {}
+    webhook_method: POST
+    webhook_url: https://localhost:8080/webhook
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 5
+  retry_count: 0
+- node_id: notification_webhook_c9e9691c
+  node_type: notification
+  label: Notify on Success
+  description: Sends notification when 5 records are successfully produced to Kafka
+  position:
+    x: 1240.0
+    y: 336.0
+  config:
+    channel_type: webhook
+    include_previous_output: true
+    message: "\u2705 Kafka Producer Workflow succeeded! Successfully produced {{previous_output}}\
+      \ records to Kafka at {{timestamp}}"
+    recipients: ''
+    subject: ''
+    webhook_headers: {}
+    webhook_method: POST
+    webhook_url: https://localhost:8080/webhook
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 5
+  retry_count: 0
+- node_id: spark_59a98fa6
+  node_type: pipeline
+  label: Generate & Send 5 Records to Kafka (kafka_producer_5records)
+  description: Generates 5 records to 3 Kafka topics (events, transactions, user_activity)
+    using the kafka_producer_5records pipeline
+  position:
+    x: 680.0
+    y: 215.0
+  config:
+    is_notebook: false
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    script_name: kafka_producer_5records.py
+    script_path: kafka_producer_5records.py
+    spark_config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: kafka_producer_5records
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_a148cb6e
+  node_type: trigger
+  label: Hourly Schedule Trigger
+  description: Triggers the workflow every hour at the top of the hour
+  position:
+    x: 120.0
+    y: 241.0
+  config:
+    expression: 0 * * * *
+    type: schedule
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

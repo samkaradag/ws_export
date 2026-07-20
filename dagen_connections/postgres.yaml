@@ -1,0 +1,14 @@
+name: postgres
+type: PostgreSQL
+host: 104.154.187.69
+port: 5432
+username: dagen
+database: payments
+schema: null
+ssl_mode: disable
+meta: {}
+password_configured: true
+personal_access_token_configured: false
+service_account_configured: false
+_dagen_config_type: db_connection
+_exported_at: '2026-07-20T06:27:20Z'

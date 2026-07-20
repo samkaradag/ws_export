@@ -1,0 +1,20 @@
+pipeline_id: platform ci/cd_ws_export_1784032423
+name: ws_export
+description: Platform CI/CD pipeline for ws_export
+pipeline_type: platform ci/cd
+repository_url: https://github.com/samkaradag/ws_export.git
+repository_name: ws_export
+project_sub_path: ''
+directory_path: /app/app/../knowledge_base/workspace_3/platform ci/cd/ws_export
+git_branch: main
+status: sync_failed
+metadata:
+  created_from: repository_connection
+  auto_sync: true
+  created_at: '2026-07-14T12:33:43.986979'
+config:
+  created_from: repository_connection
+  auto_sync: true
+  created_at: '2026-07-14T12:33:43.986979'
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

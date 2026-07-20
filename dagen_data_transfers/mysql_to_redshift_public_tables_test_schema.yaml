@@ -1,0 +1,53 @@
+id: 962586ac-ae8d-450b-9992-da40b5300bd2
+name: MySQL to Redshift - Public Tables (Test Schema)
+source_connection_id: 125
+destination_connection_id: 126
+source_connection_name: mysql
+destination_connection_name: redshift-serverless
+source_type: mysql
+destination_type: redshift
+source_name: mysql
+destination_name: redshift-serverless
+config:
+  id: 962586ac-ae8d-450b-9992-da40b5300bd2
+  name: MySQL to Redshift - Public Tables (Test Schema)
+  source:
+    name: mysql
+    type: mysql
+  version: '2.0'
+  sync_mode: incremental
+  workspace: /tmp/workspace_3/airbyte/962586ac-ae8d-450b-9992-da40b5300bd2
+  created_at: '2026-04-24T14:16:07.821013'
+  runtime_id: null
+  airbyte_dir: /tmp/workspace_3/airbyte
+  destination:
+    name: redshift-serverless
+    type: redshift
+    bucket: null
+    schema: test
+    database: dev
+    container: null
+    warehouse: null
+    dataset_id: null
+    project_id: null
+    path_prefix: null
+  source_type: mysql
+  config_files:
+    source_config: /tmp/workspace_3/airbyte/962586ac-ae8d-450b-9992-da40b5300bd2/source_config.json
+    configured_catalog: /tmp/workspace_3/airbyte/962586ac-ae8d-450b-9992-da40b5300bd2/configured_catalog.json
+    destination_config: /tmp/workspace_3/airbyte/962586ac-ae8d-450b-9992-da40b5300bd2/destination_config.json
+  pipeline_dir: /tmp/workspace_3/airbyte/962586ac-ae8d-450b-9992-da40b5300bd2
+  workspace_id: 3
+  workspace_dir: /tmp/workspace_3
+  destination_type: redshift
+  enterprise_features:
+    monitoring: true
+    retry_logic: true
+    enterprise_auth: true
+    stream_processing: true
+    workspace_isolation: true
+    distributed_execution: false
+  source_connection_id: 125
+  destination_connection_id: 126
+_dagen_config_type: airbyte_data_transfer
+_exported_at: '2026-07-20T06:27:21Z'

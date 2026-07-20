@@ -1,0 +1,394 @@
+id: b791c1da-834c-4777-afa4-19447a2cdf75
+name: MySQL-to-Redshift-Incremental
+source_connection_id: 125
+destination_connection_id: 126
+source_connection_name: mysql
+destination_connection_name: redshift-serverless
+source_type: mysql
+destination_type: redshift
+source_name: mysql
+destination_name: redshift-serverless
+config:
+  id: b791c1da-834c-4777-afa4-19447a2cdf75
+  name: MySQL-to-Redshift-Incremental
+  source_connection_id: 125
+  destination_connection_id: 126
+  sync_mode: incremental
+  workspace_id: 3
+  runtime_id: null
+  source_type: mysql
+  destination_type: redshift
+  source:
+    type: mysql
+    name: mysql
+  destination:
+    type: redshift
+    project_id: null
+    dataset_id: null
+    name: redshift-serverless
+    database: dev
+    schema: public
+    warehouse: null
+    bucket: null
+    container: null
+    path_prefix: null
+  workspace: /tmp/workspace_3/airbyte/b791c1da-834c-4777-afa4-19447a2cdf75
+  workspace_dir: /tmp/workspace_3
+  airbyte_dir: /tmp/workspace_3/airbyte
+  pipeline_dir: /tmp/workspace_3/airbyte/b791c1da-834c-4777-afa4-19447a2cdf75
+  config_files:
+    source_config: /tmp/workspace_3/airbyte/b791c1da-834c-4777-afa4-19447a2cdf75/source_config.json
+    destination_config: /tmp/workspace_3/airbyte/b791c1da-834c-4777-afa4-19447a2cdf75/destination_config.json
+    configured_catalog: /tmp/workspace_3/airbyte/b791c1da-834c-4777-afa4-19447a2cdf75/configured_catalog.json
+  source_overrides: null
+  destination_overrides:
+    database_context:
+      schemas:
+      - public
+    schema: public
+  catalog_config:
+    streams:
+    - stream:
+        name: airbyte_raw_customers
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_customers
+      include_files: false
+    - stream:
+        name: airbyte_raw_disputes
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_disputes
+      include_files: false
+    - stream:
+        name: airbyte_raw_fees
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_fees
+      include_files: false
+    - stream:
+        name: airbyte_raw_mandates
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_mandates
+      include_files: false
+    - stream:
+        name: airbyte_raw_payment_methods
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_payment_methods
+      include_files: false
+    - stream:
+        name: airbyte_raw_payouts
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_payouts
+      include_files: false
+    - stream:
+        name: airbyte_raw_refunds
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_refunds
+      include_files: false
+    - stream:
+        name: airbyte_raw_transaction_legs
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_transaction_legs
+      include_files: false
+    - stream:
+        name: airbyte_raw_transactions
+        json_schema:
+          type: object
+          properties:
+            _airbyte_data:
+              type: string
+            _airbyte_extracted_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_loaded_at:
+              format: date-time
+              airbyte_type: timestamp_without_timezone
+              type: string
+            _airbyte_raw_id:
+              type: string
+        supported_sync_modes:
+        - full_refresh
+        - incremental
+        source_defined_cursor: false
+        default_cursor_field: []
+        source_defined_primary_key:
+        - - _airbyte_raw_id
+        namespace: dagen
+        is_resumable: true
+      sync_mode: incremental
+      destination_sync_mode: append_dedup
+      generation_id: 0
+      minimum_generation_id: 0
+      sync_id: 0
+      primary_key:
+      - - _airbyte_raw_id
+      cursor_field:
+      - _airbyte_loaded_at
+      destination_object_name: airbyte_raw_transactions
+      include_files: false
+  created_at: '2026-04-26T16:48:23.616912'
+  version: '2.0'
+  enterprise_features:
+    monitoring: true
+    retry_logic: true
+    stream_processing: true
+    enterprise_auth: true
+    workspace_isolation: true
+    distributed_execution: false
+_dagen_config_type: airbyte_data_transfer
+_exported_at: '2026-07-20T06:27:21Z'

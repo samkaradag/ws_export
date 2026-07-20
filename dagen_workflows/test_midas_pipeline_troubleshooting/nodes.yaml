@@ -1,0 +1,131 @@
+- node_id: agent_325fb35f
+  node_type: agent
+  label: Error Analysis Agent
+  description: Analyzes pipeline errors and identifies root causes
+  position:
+    x: 1780.0
+    y: 216.0
+  config: {}
+  agent_id: dbt
+  agent_instructions: 'Analyze the failed test_midas pipeline execution. Extract error
+    messages, stack traces, and failure reasons. Identify the root cause categories:
+    schema issues, data quality problems, dependency failures, SQL errors, or configuration
+    issues. Provide detailed analysis with specific error locations and affected models.
+    Create a new branch from main, apply fixes in that branch and then create a pull
+    request. DO NOT ASK QUESTIONS DISCOVER THE PIPELINES YOURSELF AND FIND THE CORRECT
+    TEST_MIDAS PIPELINE AND EXECUTE EVERYTHING WITHOUT WAITIN USER INPUT!'
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 15
+  retry_count: 0
+- node_id: condition_01373361
+  node_type: condition
+  label: Pipeline Status Check
+  description: Branch workflow based on pipeline execution status
+  position:
+    x: 1220.0
+    y: 432.0
+  config:
+    branches:
+      'false': null
+      'true': null
+    expression: status == 'success'
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: dbt_b5fdc57f
+  node_type: pipeline
+  label: Run test_midas Pipeline
+  description: Execute test_midas dbt pipeline
+  position:
+    x: 680.0
+    y: 225.0
+  config:
+    full_refresh: false
+    models: []
+    project_name: test_midas
+    run_command: run
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: dbt_test_midas_1771132375
+  pipeline_name: test_midas
+  pipeline_type: dbt
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: trigger_36c0fe47
+  node_type: trigger
+  label: Start Pipeline Troubleshooting
+  description: Manually trigger the test_midas pipeline troubleshooting workflow
+  position:
+    x: 120.0
+    y: 228.0
+  config:
+    expression: null
+    type: manual
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: agent_0224c13e
+  node_type: agent
+  label: Data Validation Agent
+  description: Validates test_midas dbt output data quality and integrity
+  position:
+    x: 1220.0
+    y: 216.0
+  config: {}
+  agent_id: data_insights_agent
+  agent_instructions: 'Validate the test_midas dbt pipeline output data quality. Check
+    for: 1) NULL values in critical columns, 2) Duplicate rows or primary key violations,
+    3) Data type consistency, 4) Row count expectations, 5) Referential integrity
+    for foreign keys, 6) Outliers or anomalies in numeric columns, 7) Date/timestamp
+    validity. Generate a comprehensive validation report with pass/fail status for
+    each check. If any critical validations fail, escalate with specific remediation
+    recommendations. Return validation results as structured JSON with: validation_status
+    (pass/warning/fail), checks_passed, checks_failed, issues_found, and recommendations.'
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 15
+  retry_count: 0
+- node_id: agent_110863b7
+  node_type: agent
+  label: Results Improvement Agent
+  description: Enhances validation results with business impact analysis and actionable
+    insights
+  position:
+    x: 1500.0
+    y: 216.0
+  config: {}
+  agent_id: data_insights_agent
+  agent_instructions: 'Process and enhance the data validation results from the previous
+    validation step. Your task: 1) Analyze all validation checks (pass/warning/fail
+    status), 2) Apply business validation rules to assess business impact, 3) Prioritize
+    issues by severity and business criticality, 4) Generate enriched insights with
+    root cause analysis for each failed check, 5) Create actionable remediation steps
+    with estimated impact, 6) Classify issues as critical (blocks production), high
+    (data quality risk), medium (performance impact), or low (cosmetic), 7) Cross-reference
+    with test_midas pipeline configuration and dependencies, 8) Return enhanced report
+    with: enriched_validations (with business_impact, severity, remediation_steps),
+    executive_summary (overall health score 0-100, key risks, recommendations), and
+    next_actions (prioritized list). Focus on transaction data integrity and business
+    rule compliance as per workspace standards.'
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 15
+  retry_count: 0

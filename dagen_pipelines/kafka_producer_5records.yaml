@@ -1,0 +1,15 @@
+pipeline_id: spark_kafka_producer_5records_1779812894
+name: kafka_producer_5records
+description: Generates and sends 5 records to three Kafka topics (events, transactions,
+  user_activity) on an hourly schedule
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/kafka_producer_5records
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

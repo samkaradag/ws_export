@@ -1,0 +1,14 @@
+pipeline_id: spark_excel_to_bigquery_1776535659
+name: excel_to_bigquery
+description: Load Excel file to BigQuery
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/excel_to_bigquery
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

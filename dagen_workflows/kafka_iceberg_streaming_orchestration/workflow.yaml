@@ -1,0 +1,18 @@
+name: kafka_iceberg_streaming_orchestration
+description: "Orchestrates and monitors the Kafka \u2192 Iceberg streaming pipeline\
+  \ with health checks, alerting, and automatic recovery"
+version: 1.0.0
+status: paused
+tags:
+- kafka
+- iceberg
+- streaming
+- etl
+- monitoring
+- dataproc
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-07-20T06:27:21Z'

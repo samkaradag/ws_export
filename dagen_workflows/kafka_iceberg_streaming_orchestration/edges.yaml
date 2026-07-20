@@ -1,0 +1,36 @@
+- edge_id: edge_0e36cf61
+  source_node_id: condition_518da90d
+  target_node_id: notification_webhook_490f01b6
+  label: Data NOT Flowing
+  condition: 'false'
+  style: {}
+- edge_id: edge_108c75b0
+  source_node_id: condition_518da90d
+  target_node_id: notification_webhook_56f65585
+  label: Data Flowing
+  condition: 'true'
+  style: {}
+- edge_id: edge_62352ec2
+  source_node_id: trigger_f0028f4c
+  target_node_id: spark_a25f0f1d
+  label: on_success
+  condition: null
+  style: {}
+- edge_id: edge_8f3b5c82
+  source_node_id: spark_a25f0f1d
+  target_node_id: agent_dc60ef99
+  label: on_success
+  condition: null
+  style: {}
+- edge_id: edge_da612e4b
+  source_node_id: notification_webhook_490f01b6
+  target_node_id: agent_72a06c81
+  label: on_success
+  condition: null
+  style: {}
+- edge_id: edge_e53f7f21
+  source_node_id: agent_dc60ef99
+  target_node_id: condition_518da90d
+  label: on_success
+  condition: null
+  style: {}

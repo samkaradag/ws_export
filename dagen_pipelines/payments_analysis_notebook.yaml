@@ -1,0 +1,15 @@
+pipeline_id: spark_payments_analysis_notebook_1780673912
+name: payments_analysis_notebook
+description: Comprehensive Spark notebook for visualizing and analyzing BigQuery payments
+  gold layer data with business validation
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/payments_analysis_notebook
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

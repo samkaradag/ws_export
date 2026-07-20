@@ -1,0 +1,16 @@
+pipeline_id: spark_spark_to_s3_pipeline_1779741482
+name: spark_to_s3_pipeline
+description: Production-ready declarative Spark pipeline for reading from Spark sources
+  (Delta, Parquet, tables) and writing to S3 with Parquet or Iceberg formats, including
+  streaming support, data quality checks, and fault tolerance.
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/spark_to_s3_pipeline
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

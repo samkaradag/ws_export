@@ -1,0 +1,13 @@
+name: snowflake
+type: Snowflake
+username: SAMETK
+database: DAGENTEST
+account: MDHXGOY-OP07588
+warehouse: DAGEN_APP_WH
+schema: ''
+meta: {}
+password_configured: false
+personal_access_token_configured: true
+service_account_configured: false
+_dagen_config_type: db_connection
+_exported_at: '2026-07-20T06:27:20Z'

@@ -1,0 +1,17 @@
+name: kafka_hourly_producer
+description: Produces 5 records to Kafka queue on an hourly schedule. Generates sample
+  data and sends to Kafka with error handling and notifications.
+version: 1.0.0
+status: paused
+tags:
+- kafka
+- producer
+- streaming
+- hourly
+- data-ingestion
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-07-20T06:27:21Z'

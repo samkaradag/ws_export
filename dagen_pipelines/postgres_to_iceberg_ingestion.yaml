@@ -1,0 +1,14 @@
+pipeline_id: spark_postgres-to-iceberg-ingestion_1773807880
+name: postgres-to-iceberg-ingestion
+description: PostgreSQL to GCS Iceberg full load ingestion pipeline
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/postgres-to-iceberg-ingestion
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

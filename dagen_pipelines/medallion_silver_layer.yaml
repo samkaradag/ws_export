@@ -1,0 +1,16 @@
+pipeline_id: spark_medallion_silver_layer_1780347490
+name: medallion_silver_layer
+description: Silver layer transformation pipeline for SSIS-to-Spark medallion migration.
+  Applies business validation rules, data quality checks, and transformations to bronze
+  data before writing to silver.fact_SalesCleaned.
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/medallion_silver_layer
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

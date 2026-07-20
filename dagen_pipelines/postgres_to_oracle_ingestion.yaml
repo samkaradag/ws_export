@@ -1,0 +1,15 @@
+pipeline_id: spark_postgres_to_oracle_ingestion_1776385495
+name: postgres_to_oracle_ingestion
+description: PySpark job to ingest all tables from PostgreSQL payments schema to Oracle
+  FREEPDB1 using JDBC
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /tmp/workspace_3/spark/postgres_to_oracle_ingestion
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'

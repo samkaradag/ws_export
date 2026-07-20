@@ -1,0 +1,15 @@
+pipeline_id: spark_payments_business_validation_1784138965
+name: payments_business_validation
+description: Multi-tier business validation for payments fact_transactions table before
+  S3 Iceberg migration
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/payments_business_validation
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-07-20T06:27:21Z'
