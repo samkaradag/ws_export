@@ -1,0 +1,84 @@
+- node_id: pipeline_1784789304789
+  node_type: pipeline
+  label: accounts_data_model
+  description: 'data_model pipeline: accounts_data_model'
+  position:
+    x: 1214.0
+    y: 220.0
+  config:
+    on_failure: fail
+    run_mode: full_refresh
+    timeout_minutes: 60
+    wait_for_completion: true
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: data_model_accounts_data_model_1771555685
+  pipeline_name: accounts_data_model
+  pipeline_type: data_model
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_1784789291254
+  node_type: pipeline
+  label: ceo_disputes_email_reporter
+  description: Execute run_multiple_pipelines.py on dagen
+  position:
+    x: 667.0
+    y: 208.0
+  config:
+    is_notebook: false
+    on_failure: fail
+    runtime: dagen
+    runtime_config: {}
+    script_name: run_multiple_pipelines.py
+    script_path: examples/run_multiple_pipelines.py
+    timeout_minutes: 60
+    wait_for_completion: true
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: ceo_disputes_email_reporter
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_1784789297970
+  node_type: pipeline
+  label: ceo_disputes_email_reporter
+  description: Execute run_single_pipeline.py on dagen
+  position:
+    x: 120.0
+    y: 296.0
+  config:
+    is_notebook: false
+    on_failure: fail
+    runtime: dagen
+    runtime_config: {}
+    script_name: run_single_pipeline.py
+    script_path: examples/run_single_pipeline.py
+    timeout_minutes: 60
+    wait_for_completion: true
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: ceo_disputes_email_reporter
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_1784789368703
+  node_type: trigger
+  label: Trigger
+  description: Start workflow execution
+  position:
+    x: 120.0
+    y: 120.0
+  config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

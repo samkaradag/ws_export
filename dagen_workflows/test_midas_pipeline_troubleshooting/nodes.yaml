@@ -4,7 +4,7 @@
   description: Analyzes pipeline errors and identifies root causes
   position:
     x: 1780.0
-    y: 216.0
+    y: 445.0
   config: {}
   agent_id: dbt
   agent_instructions: 'Analyze the failed test_midas pipeline execution. Extract error
@@ -26,7 +26,7 @@
   description: Branch workflow based on pipeline execution status
   position:
     x: 1220.0
-    y: 432.0
+    y: 458.0
   config:
     branches:
       'false': null
@@ -66,7 +66,7 @@
   description: Manually trigger the test_midas pipeline troubleshooting workflow
   position:
     x: 120.0
-    y: 228.0
+    y: 229.0
   config:
     expression: null
     type: manual
@@ -107,8 +107,8 @@
   description: Enhances validation results with business impact analysis and actionable
     insights
   position:
-    x: 1500.0
-    y: 216.0
+    x: 1780.0
+    y: 229.0
   config: {}
   agent_id: data_insights_agent
   agent_instructions: 'Process and enhance the data validation results from the previous

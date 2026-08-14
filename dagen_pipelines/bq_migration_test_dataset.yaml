@@ -1,0 +1,15 @@
+pipeline_id: spark_bq_migration_test_dataset_1785966162
+name: bq_migration_test_dataset
+description: Creates BigQuery dataset 'bq_migration' with 10-day TTL and populates
+  with 1000 test tables (3-5 records each)
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/bq_migration_test_dataset
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-08-14T15:44:02Z'

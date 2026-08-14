@@ -1,0 +1,11 @@
+name: New Workflow - Jul 23, 09:47:49 AM.920_cow
+description: ''
+version: 1.0.0
+status: draft
+tags: []
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-08-14T15:44:02Z'

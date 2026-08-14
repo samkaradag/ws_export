@@ -1,0 +1,15 @@
+pipeline_id: spark_bq_migration_ingestion_1786105974
+name: bq_migration_ingestion
+description: Production-ready PySpark pipeline to generate and ingest 10M records
+  into BigQuery bq_migration.bq_migration_data table with 100 daily partitions
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/bq_migration_ingestion
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-08-14T15:44:02Z'
