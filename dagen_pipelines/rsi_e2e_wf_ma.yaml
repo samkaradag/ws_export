@@ -1,0 +1,15 @@
+pipeline_id: spark_rsi_e2e_wf_ma_1791562590
+name: rsi_e2e_wf_ma
+description: Three-stage guarded Dagen Native Iceberg workflow implementation for
+  deterministic transaction orders, business validation, and summary publication.
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/rsi_e2e_wf_ma
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-10-14T14:37:09Z'

@@ -1,0 +1,78 @@
+- node_id: spark_1d0160e6
+  node_type: pipeline
+  label: Validate Orders
+  description: Validate orders and fail on invalid output.
+  position:
+    x: 400.0
+    y: 200.0
+  config:
+    script_path: validate_orders.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: validate_orders.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: rsi_e2e_wf_rb
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_ad59cdb4
+  node_type: pipeline
+  label: Create Summary
+  description: Create the summary after validation succeeds.
+  position:
+    x: 700.0
+    y: 200.0
+  config:
+    script_path: create_summary.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: create_summary.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: rsi_e2e_wf_rb
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_ba954ef6
+  node_type: pipeline
+  label: Create Orders
+  description: Create the orders dataset.
+  position:
+    x: 100.0
+    y: 200.0
+  config:
+    script_path: create_orders.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: create_orders.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: rsi_e2e_wf_rb
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0

@@ -1,0 +1,16 @@
+name: rsi_e2e_wf_rb
+description: 'Manual-only serial Spark workflow: create orders, validate orders, then
+  create summary. No schedule.'
+version: 1.0.0
+status: active
+tags:
+- spark
+- manual
+- serial
+- rsi-e2e
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-10-14T14:37:09Z'

@@ -1,47 +1,3 @@
-- node_id: spark_95be1b29
-  node_type: pipeline
-  label: Send Disputes Report Email
-  description: Executes Python job to send disputes report email to ceo@dagen.ai
-  position:
-    x: 800.0
-    y: 200.0
-  config:
-    is_notebook: false
-    runtime: dagen
-    runtime_config:
-      resources:
-        cpu: '1'
-        memory: 2Gi
-      timeout_minutes: 60
-    script_name: send_disputes_report.py
-    script_path: send_disputes_report.py
-    spark_config: {}
-  agent_id: null
-  agent_instructions: null
-  agent_config: {}
-  pipeline_id: test_midas
-  pipeline_name: null
-  pipeline_type: spark
-  timeout_minutes: 60
-  retry_count: 0
-- node_id: trigger_2775bfe2
-  node_type: trigger
-  label: Weekday 8:00 AM Trigger
-  description: Triggers every weekday (Monday-Friday) at 8:00 AM
-  position:
-    x: 100.0
-    y: 200.0
-  config:
-    expression: 0 8 * * 1-5
-    type: schedule
-  agent_id: null
-  agent_instructions: null
-  agent_config: {}
-  pipeline_id: null
-  pipeline_name: null
-  pipeline_type: null
-  timeout_minutes: 30
-  retry_count: 0
 - node_id: dbt_57d4f02d
   node_type: pipeline
   label: Refresh Disputes Data - DBT
@@ -89,4 +45,48 @@
   pipeline_name: null
   pipeline_type: null
   timeout_minutes: 5
+  retry_count: 0
+- node_id: spark_95be1b29
+  node_type: pipeline
+  label: Send Disputes Report Email
+  description: Executes Python job to send disputes report email to ceo@dagen.ai
+  position:
+    x: 800.0
+    y: 200.0
+  config:
+    is_notebook: false
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    script_name: send_disputes_report.py
+    script_path: send_disputes_report.py
+    spark_config: {}
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: test_midas
+  pipeline_name: null
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_2775bfe2
+  node_type: trigger
+  label: Weekday 8:00 AM Trigger
+  description: Triggers every weekday (Monday-Friday) at 8:00 AM
+  position:
+    x: 100.0
+    y: 200.0
+  config:
+    expression: 0 8 * * 1-5
+    type: schedule
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
   retry_count: 0

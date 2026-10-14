@@ -1,0 +1,60 @@
+- node_id: dbt_7d382ec9
+  node_type: pipeline
+  label: Run test_midas dbt Pipeline
+  description: Run test_midas transformations after Salesforce ingestion completes
+    successfully.
+  position:
+    x: 800.0
+    y: 200.0
+  config:
+    project_name: test_midas
+    models: []
+    full_refresh: false
+    run_command: run
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: dbt_test_midas_1771132375
+  pipeline_name: test_midas
+  pipeline_type: dbt
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: ingestion_4a1fcb54
+  node_type: pipeline
+  label: Ingest Salesforce to Redshift
+  description: Run the existing salesforce_to_redshift_t1 ingestion pipeline.
+  position:
+    x: 450.0
+    y: 200.0
+  config:
+    source_connection_id: null
+    destination_connection_id: null
+    tables: []
+    sync_mode: incremental
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: 3488d25f-f8fe-4ead-8ad6-3072e034a425
+  pipeline_name: null
+  pipeline_type: airbyte_ingestion
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: trigger_f57d6b90
+  node_type: trigger
+  label: Manual Trigger
+  description: Start Salesforce-to-Redshift ingestion followed by the test_midas dbt
+    pipeline.
+  position:
+    x: 100.0
+    y: 200.0
+  config:
+    type: manual
+    expression: null
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

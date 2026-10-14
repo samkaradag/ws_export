@@ -1,0 +1,15 @@
+pipeline_id: spark_rsi_e2e_wf_rb_1791564444
+name: rsi_e2e_wf_rb
+description: Three guarded Spark stages for create-only RSI workflow orders, strict
+  business validation, and one-row summary publication.
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/rsi_e2e_wf_rb
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-10-14T14:37:09Z'

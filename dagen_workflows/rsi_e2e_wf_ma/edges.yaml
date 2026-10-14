@@ -1,0 +1,12 @@
+- edge_id: edge_20410bcf
+  source_node_id: spark_19202ba8
+  target_node_id: spark_023a2726
+  label: on_success
+  condition: success
+  style: {}
+- edge_id: edge_d534146a
+  source_node_id: spark_023a2726
+  target_node_id: spark_41bc8650
+  label: on_success
+  condition: success
+  style: {}

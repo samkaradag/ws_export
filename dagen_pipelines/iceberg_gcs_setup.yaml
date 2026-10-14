@@ -1,0 +1,15 @@
+pipeline_id: spark_iceberg_gcs_setup_1786723253
+name: iceberg_gcs_setup
+description: Set up Iceberg catalog with Dagen native and GCS storage, create sample
+  tables
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/iceberg_gcs_setup
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-10-14T14:37:09Z'

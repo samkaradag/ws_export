@@ -1,0 +1,12 @@
+- edge_id: edge_3c5df721
+  source_node_id: trigger_f57d6b90
+  target_node_id: ingestion_4a1fcb54
+  label: on_success
+  condition: null
+  style: {}
+- edge_id: edge_b3584d0e
+  source_node_id: ingestion_4a1fcb54
+  target_node_id: dbt_7d382ec9
+  label: on_success
+  condition: null
+  style: {}

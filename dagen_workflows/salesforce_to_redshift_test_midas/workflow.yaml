@@ -1,0 +1,18 @@
+name: Salesforce to Redshift + test_midas
+description: Incrementally ingests Salesforce data into Redshift, then runs the test_midas
+  dbt transformation pipeline after successful ingestion.
+version: 1.0.0
+status: active
+tags:
+- salesforce
+- redshift
+- airbyte
+- dbt
+- test_midas
+- incremental
+max_concurrent_runs: 1
+timeout_minutes: 60
+retry_policy:
+  max_retries: 3
+  retry_delay: 60
+_exported_at: '2026-10-14T14:37:09Z'

@@ -1,0 +1,14 @@
+- name: Conversation insights schedule
+  description: Schedule created by template 'conversation-insights'
+  schedule_type: interval
+  schedule_config:
+    source: workflow_template
+    template_id: conversation-insights
+  cron_expression: null
+  timezone: UTC
+  interval_minutes: 1440
+  event_type: null
+  event_config: null
+  is_active: true
+  input_data:
+    triggered_by_template: conversation-insights

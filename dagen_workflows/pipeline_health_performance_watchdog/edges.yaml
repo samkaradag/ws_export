@@ -1,0 +1,6 @@
+- edge_id: trigger_to_analyze_health
+  source_node_id: trigger
+  target_node_id: analyze_health
+  label: ''
+  condition: null
+  style: {}

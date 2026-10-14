@@ -1,0 +1,56 @@
+- node_id: analyze_health
+  node_type: agent
+  label: Analyze pipeline health
+  description: Evaluates new runs for failures and duration degradation against per-pipeline
+    baselines.
+  position:
+    x: 450.0
+    y: 200.0
+  config:
+    context_provider: pipeline_health
+    context_provider_config:
+      baseline_runs: 20
+      checkpoint_key: pipeline_health
+      degradation_threshold_pct: 30
+      max_runs_per_cycle: 200
+    skip_when_no_new_data: true
+  agent_id: agent_team
+  agent_instructions: "You are the pipeline reliability engineer for this workspace.\
+    \ Below you will receive a digest of pipeline runs that finished since the last\
+    \ analyzed checkpoint, with per-pipeline failure counts and duration comparisons\
+    \ against historical baselines.\n\nAssess execution-time degradation, failures,\
+    \ and cost signals (longer runtimes on the same schedule mean higher compute cost).\
+    \ Prioritize CRITICAL failures first, then degradations by severity.\n\nOUTPUT\
+    \ CONTRACT (mandatory):\n1. A markdown health report: overall status, then per-pipeline\
+    \ sections for anything\n   flagged FAILURES or DEGRADED in the analysis context.\n\
+    2. For each failing pipeline: root-cause hypothesis from the error evidence, and\
+    \ a\n   concrete remediation recommendation.\n3. For each degraded pipeline: quantify\
+    \ the slowdown vs baseline and recommend\n   optimizations (incremental strategy,\
+    \ partitioning, resource profile, warehouse sizing).\n4. End with a fenced JSON\
+    \ block labeled HEALTH_JSON containing\n   {\"status\": \"healthy|attention|critical\"\
+    , \"issues\": [{\"pipeline\", \"kind\", \"detail\", \"recommendation\"}]}."
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: trigger
+  node_type: trigger
+  label: Scheduled health check
+  description: Fires on the template schedule; checkpointing ensures only new runs
+    are analyzed.
+  position:
+    x: 100.0
+    y: 200.0
+  config:
+    managed_by: workflow_template
+    type: schedule
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

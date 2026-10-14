@@ -1,0 +1,15 @@
+pipeline_id: spark_rsi_e2e_orders_ma_1791556108
+name: rsi_e2e_orders_ma
+description: Guarded one-time creation and append load of dagen.rsi_e2e.orders_ma
+  on Dagen Native Iceberg
+pipeline_type: spark
+repository_url: null
+repository_name: null
+project_sub_path: ''
+directory_path: /app/workspace-data/workspace_3/spark/rsi_e2e_orders_ma
+git_branch: null
+status: active
+metadata: {}
+config: {}
+_dagen_config_type: pipeline
+_exported_at: '2026-10-14T14:37:09Z'

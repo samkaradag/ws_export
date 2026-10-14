@@ -1,0 +1,81 @@
+- node_id: spark_023a2726
+  node_type: pipeline
+  label: Validate Orders
+  description: 'Read-only transaction business validation: 100 rows, sum 50,500, exact
+    unique non-null IDs 1..100, non-null amount_cents, and formula correctness.'
+  position:
+    x: 800.0
+    y: 200.0
+  config:
+    script_path: validate_orders.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: validate_orders.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: spark_rsi_e2e_wf_ma_1791562590
+  pipeline_name: rsi_e2e_wf_ma
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_19202ba8
+  node_type: pipeline
+  label: Create Orders
+  description: Guarded create-and-insert of dagen.rsi_e2e.wf_orders_ma with order_id
+    1..100 and amount_cents = order_id * 10.
+  position:
+    x: 450.0
+    y: 200.0
+  config:
+    script_path: create_orders.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: create_orders.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: spark_rsi_e2e_wf_ma_1791562590
+  pipeline_name: rsi_e2e_wf_ma
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0
+- node_id: spark_41bc8650
+  node_type: pipeline
+  label: Create Summary
+  description: After successful validation, guarded creation of dagen.rsi_e2e.wf_summary_ma
+    containing one row with total_cents 50,500.
+  position:
+    x: 1150.0
+    y: 200.0
+  config:
+    script_path: create_summary.py
+    runtime: dagen
+    runtime_config:
+      resources:
+        cpu: '1'
+        memory: 2Gi
+      timeout_minutes: 60
+    spark_config: {}
+    is_notebook: false
+    script_name: create_summary.py
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: spark_rsi_e2e_wf_ma_1791562590
+  pipeline_name: rsi_e2e_wf_ma
+  pipeline_type: spark
+  timeout_minutes: 60
+  retry_count: 0

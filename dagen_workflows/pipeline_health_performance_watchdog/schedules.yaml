@@ -1,0 +1,14 @@
+- name: Pipeline health schedule
+  description: Schedule created by template 'pipeline-health-monitor'
+  schedule_type: interval
+  schedule_config:
+    source: workflow_template
+    template_id: pipeline-health-monitor
+  cron_expression: null
+  timezone: UTC
+  interval_minutes: 360
+  event_type: null
+  event_config: null
+  is_active: true
+  input_data:
+    triggered_by_template: pipeline-health-monitor

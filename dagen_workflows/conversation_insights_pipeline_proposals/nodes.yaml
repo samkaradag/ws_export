@@ -1,0 +1,56 @@
+- node_id: analyze_conversations
+  node_type: agent
+  label: Analyze conversations & rank proposals
+  description: Digests new conversations since the checkpoint and produces ranked
+    pipeline/improvement proposals.
+  position:
+    x: 450.0
+    y: 200.0
+  config:
+    context_provider: conversation_gap_analysis
+    context_provider_config:
+      checkpoint_key: conversation_insights
+      max_conversations: 20
+    skip_when_no_new_data: true
+  agent_id: agent_team
+  agent_instructions: "You are auditing this workspace for unmet data-engineering\
+    \ needs. Below you will receive a digest of the chat conversations that occurred\
+    \ since the last analyzed checkpoint, plus the current pipeline/workflow inventory.\n\
+    \nIdentify: (a) data needs users expressed that no existing pipeline serves, (b)\
+    \ recurring manual work that should become a pipeline or workflow, (c) friction/failures\
+    \ in existing pipelines that need improvements.\n\nProduce at most 5 ranked proposals\
+    \ (highest impact first).\n\nOUTPUT CONTRACT (mandatory):\n1. A concise markdown\
+    \ report: what was analyzed, key findings, and a ranked list of proposals.\n2.\
+    \ Each proposal must include: rank, title, type (new_pipeline | pipeline_improvement\
+    \ | workflow_improvement),\n   affected assets, expected business impact, effort\
+    \ estimate (S/M/L), and the evidence\n   (conversation IDs / signals) that motivated\
+    \ it.\n3. End the report with a fenced JSON block labeled PROPOSALS_JSON containing\
+    \ either\n   a JSON array of proposals OR an object {\"proposals\": [...]} with\
+    \ fields\n   {\"rank\", \"title\", \"type\", \"description\", \"affected_assets\"\
+    , \"impact\", \"effort\", \"evidence\"}.\n4. Do NOT implement anything in this\
+    \ step. Do NOT propose assets that already exist in the inventory."
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
+- node_id: trigger
+  node_type: trigger
+  label: Scheduled analysis
+  description: Fires on the template schedule; checkpointing ensures only new conversations
+    are analyzed.
+  position:
+    x: 100.0
+    y: 200.0
+  config:
+    managed_by: workflow_template
+    type: schedule
+  agent_id: null
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0

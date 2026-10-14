@@ -1,3 +1,19 @@
+- node_id: agent_1777233870702
+  node_type: agent
+  label: Super Agent
+  description: AI agent for Super Agent tasks
+  position:
+    x: 800.0
+    y: 440.0
+  config: {}
+  agent_id: agent_team
+  agent_instructions: null
+  agent_config: {}
+  pipeline_id: null
+  pipeline_name: null
+  pipeline_type: null
+  timeout_minutes: 30
+  retry_count: 0
 - node_id: ingestion_262858aa
   node_type: pipeline
   label: Run Incremental Sync
@@ -55,22 +71,6 @@
     expression: '*/5 * * * *'
     type: schedule
   agent_id: null
-  agent_instructions: null
-  agent_config: {}
-  pipeline_id: null
-  pipeline_name: null
-  pipeline_type: null
-  timeout_minutes: 30
-  retry_count: 0
-- node_id: agent_1777233870702
-  node_type: agent
-  label: Super Agent
-  description: AI agent for Super Agent tasks
-  position:
-    x: 800.0
-    y: 440.0
-  config: {}
-  agent_id: agent_team
   agent_instructions: null
   agent_config: {}
   pipeline_id: null

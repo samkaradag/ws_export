@@ -50,4 +50,4 @@ config:
   source_connection_id: 125
   destination_connection_id: 126
 _dagen_config_type: airbyte_data_transfer
-_exported_at: '2026-08-14T15:44:02Z'
+_exported_at: '2026-10-14T14:37:09Z'

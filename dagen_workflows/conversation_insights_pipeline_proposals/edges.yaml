@@ -1,0 +1,6 @@
+- edge_id: trigger_to_analyze_conversations
+  source_node_id: trigger
+  target_node_id: analyze_conversations
+  label: ''
+  condition: null
+  style: {}
