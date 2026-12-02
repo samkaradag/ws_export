@@ -1,3 +1,4 @@
+source_id: 99
 name: snowflake
 type: Snowflake
 username: SAMETK
@@ -10,4 +11,4 @@ password_configured: false
 personal_access_token_configured: true
 service_account_configured: false
 _dagen_config_type: db_connection
-_exported_at: '2026-10-14T14:37:09Z'
+_exported_at: '2026-12-02T03:16:05Z'

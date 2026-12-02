@@ -1,3 +1,4 @@
+source_id: 117
 name: MSSQL
 type: MSSQL
 host: 34.170.73.110
@@ -11,4 +12,4 @@ password_configured: true
 personal_access_token_configured: false
 service_account_configured: false
 _dagen_config_type: db_connection
-_exported_at: '2026-10-14T14:37:09Z'
+_exported_at: '2026-12-02T03:16:05Z'
